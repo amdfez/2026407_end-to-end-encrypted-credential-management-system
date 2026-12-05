@@ -1,4 +1,4 @@
-#include<iostream>
+#include"common.h"
 using namespace std;
 int main(){
     cout<<"jeooo sangi";
