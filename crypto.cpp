@@ -20,3 +20,25 @@ int checkStrength(string pwd) {
     if (symbol) score++;
     return score;
 }
+// Turns a score into a word
+string strengthLabel(int score) {
+    if (score <= 2) return "Weak";
+    if (score <= 4) return "Medium";
+    return "Strong";
+}
+
+// Prints a bar like [###  ] Medium
+void printStrengthBar(int score) {
+    cout << "[";
+    for (int i = 0; i < 5; i++) cout << (i < score ? '#' : ' ');
+    cout << "] " << strengthLabel(score) << "\n";
+}
+
+// Warns about a Weak password; returns true if the user still wants to keep it
+bool confirmWeakPassword(string pwd) {
+    if (checkStrength(pwd) > 2) return true;
+    cout << "Warning: this password is Weak.\n";
+    printStrengthBar(checkStrength(pwd));
+    cout << "1. Keep it anyway  2. Type a different one\n";
+    return readInt(1, 2) == 1;
+}
