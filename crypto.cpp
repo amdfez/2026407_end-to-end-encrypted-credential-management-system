@@ -42,3 +42,11 @@ bool confirmWeakPassword(string pwd) {
     cout << "1. Keep it anyway  2. Type a different one\n";
     return readInt(1, 2) == 1;
 }
+// The cipher: changes every character in place through a char* pointer.
+// encrypted[i] = password[i] XOR key[i % keyLength] XOR (i + 7)
+// Running it a second time with the same key gives the original back.
+void cipherTransform(char *data, int len, string key) {
+    int keyLen = key.length();
+    for (int i = 0; i < len; i++)
+        *(data + i) = *(data + i) ^ key[i % keyLen] ^ (char)(i + 7);
+}
