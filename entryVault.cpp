@@ -1,4 +1,4 @@
-#include<common.h>
+#include "common.h"
 // Creates an empty vault on the heap with room for 5 entries
 void createVault() {
     capacity = START_CAPACITY;
