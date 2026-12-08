@@ -1,4 +1,4 @@
-#include<common.h>
+#include "common.h"
 // Adds an entry; count and capacity are changed by reference
 void addEntry(Entry e, int &count, int &cap) {
     if (count == cap) expandVault(count, cap);
