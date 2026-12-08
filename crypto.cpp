@@ -50,3 +50,48 @@ void cipherTransform(char *data, int len, string key) {
     for (int i = 0; i < len; i++)
         *(data + i) = *(data + i) ^ key[i % keyLen] ^ (char)(i + 7);
 }
+// Value of one hex digit: '0'-'9' -> 0-9, 'A'-'F' -> 10-15
+int hexValue(char c) {
+    if (c >= '0' && c <= '9') return c - '0';
+    return c - 'A' + 10;
+}
+
+// Turns raw bytes into safe text like "3A1F09" for the file
+string toHex(const char *data, int len) {
+    const char digits[] = "0123456789ABCDEF";
+    string out = "";
+    for (int i = 0; i < len; i++) {
+        unsigned char b = *(data + i);
+        out += digits[b / 16];
+        out += digits[b % 16];
+    }
+    return out;
+}
+
+// Turns hex text back into bytes; returns how many bytes
+int fromHex(string hex, char *out) {
+    int len = hex.length() / 2;
+    for (int i = 0; i < len; i++)
+        *(out + i) = (char)(hexValue(hex[2 * i]) * 16 + hexValue(hex[2 * i + 1]));
+    return len;
+}
+// Plain password -> encrypted hex text (uses a temporary dynamic array)
+string encryptPassword(string plain, string key) {
+    int len = plain.length();
+    char *buffer = new char[len + 1];
+    for (int i = 0; i < len; i++) buffer[i] = plain[i];
+    cipherTransform(buffer, len, key);
+    string hex = toHex(buffer, len);
+    delete[] buffer;
+    return hex;
+}
+
+// Encrypted hex text -> plain password (only ever kept in memory)
+string decryptPassword(string hex, string key) {
+    char *buffer = new char[hex.length() / 2 + 1];
+    int len = fromHex(hex, buffer);
+    cipherTransform(buffer, len, key);
+    string plain(buffer, len);
+    delete[] buffer;
+    return plain;
+}
