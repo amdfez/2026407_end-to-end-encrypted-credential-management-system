@@ -1,5 +1,7 @@
 #include "common.h"
 
+//next few days work starts from here:
+
 // Used to turn the master password into a number
 long hashPassword(string text) {
     long h = 7; // used incase small passwords are being used so it doessn't return the same ASCII number
@@ -45,24 +47,7 @@ void loadUsers() {
         users[userCount++] = u; // an array made of the structure which can use a single user slot which itself can store multiple data types
     }
 }
-// TEMP STUB until Member 2's strength function is linked (remove before pushing)
-int checkStrength(const string& p) {
-    int score = 0;
-    bool hasUpper = false, hasLower = false, hasDigit = false, hasSymbol = false;
-    if ((int)p.length() >= 8) score++;
-    for (int i = 0; i < (int)p.length(); i++) {
-        unsigned char c = p[i];
-        if (c >= 'A' && c <= 'Z') hasUpper = true;
-        else if (c >= 'a' && c <= 'z') hasLower = true;
-        else if (c >= '0' && c <= '9') hasDigit = true;
-        else hasSymbol = true;
-    }
-    if (hasUpper) score++;
-    if (hasLower) score++;
-    if (hasDigit) score++;
-    if (hasSymbol) score++;
-    return score;
-}
+//Next few days work starts from here:
 
 bool isMasterPasswordValid(string p, string confirm) {
     if (p != confirm) {
@@ -87,7 +72,50 @@ void createDefaultAdmin() {
         saveUsers();
     }
 }
-//
+
+//next few days work starts from here :
+
+void registerUser() {
+    if (userCount >= MAX_USERS) {
+        cout << "Maximum user capacity reached (" << MAX_USERS << ").\n";
+        return;
+    }
+
+    string username, password, confirm;
+    cout << "\n--- Register New User ---\n";
+    cout << "Enter username: ";
+    cin >> username;
+
+    if (username.empty()) {
+        cout << "Username cannot be empty.\n";
+        return;
+    }
+
+    if (isUsernameTaken(username)) {
+        cout << "Username is already taken.\n";
+        return;
+    }
+
+    cout << "Enter master password: ";
+    cin >> password;
+    cout << "Confirm master password: ";
+    cin >> confirm;
+
+    if (!isMasterPasswordValid(password, confirm)) {
+        return;
+    }
+
+    User newUser;
+    newUser.username = username;
+    newUser.passHash = hashPassword(password);
+    newUser.role = "user";
+    newUser.locked = false;
+
+    users[userCount++] = newUser;
+    saveUsers();
+
+    cout << "Registration successful for '" << username << "'.\n";
+}
 
 
 
