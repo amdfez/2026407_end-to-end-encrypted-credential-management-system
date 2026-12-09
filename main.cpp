@@ -8,16 +8,20 @@ string currentUser = "";
 string masterKey = "";
 
 int main() {
-    int choice;
+    loadUsers(); // loading the already existing users from the file before anything else
+    createDefaultAdmin(); // if no users exist then create a default admin user with default password and username
+
+    int choice; 
+    // basic menu to display choices and get the input from the user and then call the appropriate function based on the choice made by the user
     do {
         cout << "\n=== SECURE VAULT - PASSWORD MANAGER ===\n";
         cout << "1. Login\n2. Register new user\n0. Exit\nChoice: ";
         cin >> choice;
         switch (choice) {
-            case 1: cout << "Coming Soon\n"; break;
-            case 2: cout << "Coming Soon\n"; break;
+            case 1: cout << "Coming soon\n"; break;
+            case 2: registerUser(); break; // this function added right now and now it will be avalible to call in main.cpp
             case 0: cout << "Goodbye!\n"; break;
-            default: cout << "Select a valid option\n";
+            default: cout << "Invalid option\n";
         }
     } while (choice != 0);
     return 0;
