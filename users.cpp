@@ -49,44 +49,44 @@ void loadUsers() {
 }
 //Next few days work starts from here:
 
-bool isMasterPasswordValid(string p, string confirm) {
-    if (p != confirm) {
-        cout << "Passwords do not match.\n";
+bool isMasterPasswordValid(string p, string confirm) { // p is the password and confirm is the confirmation of the password that weather it is correct
+    if (p != confirm) { // checking if the password and confirmation match or not
+        cout << "Passwords do not match.\n"; 
         return false;
     }
-    if (checkStrength(p) < 5) {
+    if (checkStrength(p) < 5) { // uses the function of other member to check the strength of the password and if it is less than 5 then it is not a strong password
         cout << "Master password must be at least 8 characters and include uppercase, lowercase, a digit, and a symbol.\n";
         return false;
     }
     return true;
 }
 
-void createDefaultAdmin() {
+void createDefaultAdmin() { // creates a default admin user if there are no users in the system
     if (userCount == 0) {
         User admin;
-        admin.username = "admin";
-        admin.passHash = hashPassword("Admin@123");
-        admin.role = "admin";
+        admin.username = "admin"; // default username created and structure variable of type user which can store multiple data types and we are using it to store the default admin user
+        admin.passHash = hashPassword("Admin@123"); // default password created
+        admin.role = "admin"; 
         admin.locked = false;
-        users[userCount++] = admin;
-        saveUsers();
+        users[userCount++] = admin; // incrementing the user count as it is also stored in the users file
+        saveUsers();// calling the save users function to save the default admin user in the users file
     }
 }
 
 //next few days work starts from here :
 
-void registerUser() {
-    if (userCount >= MAX_USERS) {
+void registerUser() { // it calls all of the above functions to register a new user and store it in the users file
+    if (userCount >= MAX_USERS) { // checks if there is enough space to register  a new user
         cout << "Maximum user capacity reached (" << MAX_USERS << ").\n";
         return;
     }
-
-    string username, password, confirm;
+// decleration of variables to store the username, password and confirmation of the password and then their checks and inputs
+    string username, password, confirm; 
     cout << "\n--- Register New User ---\n";
     cout << "Enter username: ";
     cin >> username;
-
-    if (username.empty()) {
+ 
+    if (username.empty()) { // verifications checks to ensure that a correct username has been entered and it is not empty or already taken
         cout << "Username cannot be empty.\n";
         return;
     }
@@ -101,20 +101,20 @@ void registerUser() {
     cout << "Confirm master password: ";
     cin >> confirm;
 
-    if (!isMasterPasswordValid(password, confirm)) {
+    if (!isMasterPasswordValid(password, confirm)) { // checks if the password entered is valid or not and if it is not then returns to the main menue
         return;
     }
 
-    User newUser;
+    User newUser; // takes a new user structure and then stores all the collected information in that 
     newUser.username = username;
-    newUser.passHash = hashPassword(password);
+    newUser.passHash = hashPassword(password); // uses the function created by the other team members, to encryt the password
     newUser.role = "user";
     newUser.locked = false;
 
-    users[userCount++] = newUser;
+    users[userCount++] = newUser; // increments the users after the user has been sucessfully created
     saveUsers();
 
-    cout << "Registration successful for '" << username << "'.\n";
+    cout << "Registration successful for '" << username << "'.\n"; // output message to show that the new user has been registered with all their information
 }
 
 
