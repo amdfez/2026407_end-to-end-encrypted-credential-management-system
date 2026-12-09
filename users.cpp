@@ -45,7 +45,48 @@ void loadUsers() {
         users[userCount++] = u; // an array made of the structure which can use a single user slot which itself can store multiple data types
     }
 }
+// TEMP STUB until Member 2's strength function is linked (remove before pushing)
+int checkStrength(const string& p) {
+    int score = 0;
+    bool hasUpper = false, hasLower = false, hasDigit = false, hasSymbol = false;
+    if ((int)p.length() >= 8) score++;
+    for (int i = 0; i < (int)p.length(); i++) {
+        unsigned char c = p[i];
+        if (c >= 'A' && c <= 'Z') hasUpper = true;
+        else if (c >= 'a' && c <= 'z') hasLower = true;
+        else if (c >= '0' && c <= '9') hasDigit = true;
+        else hasSymbol = true;
+    }
+    if (hasUpper) score++;
+    if (hasLower) score++;
+    if (hasDigit) score++;
+    if (hasSymbol) score++;
+    return score;
+}
 
+bool isMasterPasswordValid(string p, string confirm) {
+    if (p != confirm) {
+        cout << "Passwords do not match.\n";
+        return false;
+    }
+    if (checkStrength(p) < 5) {
+        cout << "Master password must be at least 8 characters and include uppercase, lowercase, a digit, and a symbol.\n";
+        return false;
+    }
+    return true;
+}
+
+void createDefaultAdmin() {
+    if (userCount == 0) {
+        User admin;
+        admin.username = "admin";
+        admin.passHash = hashPassword("Admin@123");
+        admin.role = "admin";
+        admin.locked = false;
+        users[userCount++] = admin;
+        saveUsers();
+    }
+}
 
 
 
