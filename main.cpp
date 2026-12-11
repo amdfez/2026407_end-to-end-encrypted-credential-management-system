@@ -7,6 +7,43 @@ Entry *vault = nullptr;           int entryCount = 0, capacity = 0;
 string currentUser = "";
 string masterKey = "";
 
+
+
+
+
+void userMenu() { // making a function to include all the features a User Can user in this password manager
+    int c;
+    do {
+        printHeader("WELCOME, " + currentUser);
+        cout << " 1. Add a password\n 2. View all passwords\n 3. Search by website\n"
+             << " 4. Search by keyword\n 5. Filter by category\n 6. Edit an entry\n"
+             << " 7. Delete an entry\n 8. Generate a strong password\n"
+             << " 9. Check a password's strength\n10. Vault health report\n"
+             << "11. Change Master Password\n 0. Logout\n";
+        c = readInt(0, 11);
+        switch (c) {
+            case 0: cout << "Logging out...\n"; break;
+            default: cout << "Coming soon\n";
+        }
+    } while (c != 0);
+}
+
+void adminMenu() { // making a function to include all the features an Admin Can user in this password manager
+    int c;
+    do {
+        printHeader("ADMIN PANEL - " + currentUser);
+        cout << " 1. View all users\n 2. View security log\n 3. View one user's log\n"
+             << " 4. Security summary\n 5. Unlock an account\n 6. Delete a user\n"
+             << " 7. Generate a strong password\n 8. Check a password's strength\n"
+             << " 9. Change my Master Password\n 0. Logout\n";
+        c = readInt(0, 9);
+        switch (c) {
+            case 0: cout << "Logging out...\n"; break;
+            default: cout << "Coming soon\n";
+        }
+    } while (c != 0);
+}
+
 int main() {
     loadUsers(); // loading the already existing users from the file before anything else
     createDefaultAdmin(); // if no users exist then create a default admin user with default password and username
