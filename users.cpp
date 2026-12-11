@@ -116,6 +116,68 @@ void registerUser() { // it calls all of the above functions to register a new u
 
     cout << "Registration successful for '" << username << "'.\n"; // output message to show that the new user has been registered with all their information
 }
+void lockAccount(int idx) { // takes the index and for that user sets the status to locked
+    users[idx].locked = true; // set to true and can't be unlocked by the user, only admin can unlock it
+    saveUsers();
+    addLog(idx, "LOCKED_OUT"); // adds a log to show that the  user is locked out
+    cout << "Too many wrong attempts. Account locked: ask the admin to unlock it.\n"; // Output message shown
+}
+
+
+
+// Recursive login: each wrong password calls itself with one attempt less
+bool loginAttempt(int idx, int attemptsLeft) {
+    if (attemptsLeft == 0) {                         // base case is if the attemtpts left reaches zero
+        lockAccount(idx); // if zero then lock that account
+        return false; // return false to show that login was not successful
+    }
+    string p = readLine("Master Password: ");
+    if (hashPassword(p) == users[idx].passHash) { // checks if pass is correct by converting the string into a hash as well and comparing it with the stored password
+        currentUser = users[idx].username; // if true then asssign current user this user
+        masterKey = p;         // key for this session only
+        addLog(idx, "LOGIN_OK"); // add a log to show the activity 
+        cout << "Welcome, " << currentUser << "!\n";
+        return true;
+    }
+    addLog(idx, "FAILED_LOGIN"); // if password doesn't match then login was failed, store that in the logs file 
+    cout << "[!] Wrong password. " << attemptsLeft - 1 << " attempt(s) left.\n"; 
+    return loginAttempt(idx, attemptsLeft - 1);      // recursive call too call the function again with one less call, if 0 it will be false in the next call.
+}
+
+// Asks for the username, then starts the recursive login
+bool loginUser() { // created a login function which is used to login a user
+    printHeader("Login");
+    string name = readLine("Username: "); // takes the name as input and then will check the fle for the same username
+    int idx = findUserIndex(name);
+    if (idx == -1) { cout << "No such user.\n"; return false; } // if the retured value from the findser function is -1 that means user not found and will retrn false
+    if (users[idx].locked) { cout << "This account is locked. Ask the admin.\n"; return false; } // if locked then output this message
+    return loginAttempt(idx, MAX_ATTEMPTS); // if the user is found and not locked then call the login attempt function to check the password and return true or false based on that
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
