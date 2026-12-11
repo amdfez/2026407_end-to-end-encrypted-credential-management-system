@@ -116,11 +116,11 @@ void registerUser() { // it calls all of the above functions to register a new u
 
     cout << "Registration successful for '" << username << "'.\n"; // output message to show that the new user has been registered with all their information
 }
-void lockAccount(int idx) {
-    users[idx].locked = true;
+void lockAccount(int idx) { // takes the index and for that user sets the status to locked
+    users[idx].locked = true; // set to true and can't be unlocked by the user, only admin can unlock it
     saveUsers();
-    addLog(idx, "LOCKED_OUT");
-    cout << "Too many wrong attempts. Account locked: ask the admin to unlock it.\n";
+    addLog(idx, "LOCKED_OUT"); // adds a log to show that the  user is locked out
+    cout << "Too many wrong attempts. Account locked: ask the admin to unlock it.\n"; // Output message shown
 }
 
 
