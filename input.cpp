@@ -50,3 +50,24 @@ void initFiles() {
         if (!test) { ofstream create(files[i]); }
     }
 }
+// Replaces | so user text cannot break our file format
+string cleanText(string text) {
+    for (int i = 0; i < (int)text.length(); i++)
+        if (text[i] == '|') text[i] = '/';
+    return text;
+}
+
+// True (with a message) when an array has no space left
+bool isFull(int count, int max) {
+    if (count >= max) { cout << "Storage is full.\n"; return true; }
+    return false;
+}
+
+// Creates users.txt and logs.txt if they do not exist yet
+void initFiles() {
+    string files[2] = {"users.txt", "logs.txt"};
+    for (int i = 0; i < 2; i++) {
+        ifstream test(files[i]);
+        if (!test) { ofstream create(files[i]); }
+    }
+}
