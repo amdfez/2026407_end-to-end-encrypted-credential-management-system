@@ -155,28 +155,28 @@ bool loginUser() { // created a login function which is used to login a user
 }
 
 
-void changeMasterPassword() {
-    int idx = findUserIndex(currentUser);
-    string old = readLine("Current Master Password: ");
-    if (hashPassword(old) != users[idx].passHash) { cout << "Wrong password.\n"; return; }
-    string p, c;
+void changeMasterPassword() { // function added to be able to change the master password from the default password
+     int idx = findUserIndex(currentUser); // finds the index of the current user and assigns that to the variable idx
+    string old = readLine("Current Master Password: "); //reads the current password and stores it in the variable old
+    if (hashPassword(old) != users[idx].passHash) { cout << "Wrong password.\n"; return; } // compares the current password with the stored password and if it doesn't match then returns to the main menu
+    string p, c; 
     do {
-        p = readLine("New Master Password: ");
-        c = readLine("Confirm new Master Password: ");
-        }     while (!isMasterPasswordValid(p, c));
+        p = readLine("New Master Password: "); // reads the new password input
+        c = readLine("Confirm new Master Password: ");// takes a second input for comparison and confirmation
+        }     while (!isMasterPasswordValid(p, c)); // 2 step verification to check weather both enter passwords are the same
 
 
-        for (int i = 0; i < entryCount; i++) {           // decrypt with old key, encrypt with new
+        for (int i = 0; i < entryCount; i++) {           // decrypt with old key then re-encrypt with new key for all entries in the vault
         string plain = decryptPassword(vault[i].cipher, masterKey);
-        vault[i].cipher = encryptPassword(plain, p);
+        vault[i].cipher = encryptPassword(plain, p); // stores back the new encrypted password in the vault after each itteration
      }
 
-    masterKey = p;
-    users[idx].passHash = hashPassword(p);
+    masterKey = p; // assigns the new password to the master key for this session only, as it is not stored anywhere else
+    users[idx].passHash = hashPassword(p); // hashes the new password and stores it in the users file
     saveUsers();
-    if (vault != nullptr) saveVault();
-    addLog(idx, "CHANGED_MASTER_PASSWORD");
-    cout << "Master Password changed and " << entryCount << " password(s) re-encrypted.\n";
+    if (vault != nullptr) saveVault(); // saves the vault after all the passwords have been encrypted again
+    addLog(idx, "CHANGED_MASTER_PASSWORD"); // adds the log that password has been changed
+    cout << "Master Password changed and " << entryCount << " password(s) re-encrypted.\n"; // simple output message
 }
 
 
