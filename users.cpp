@@ -163,7 +163,21 @@ void changeMasterPassword() {
     do {
         p = readLine("New Master Password: ");
         c = readLine("Confirm new Master Password: ");
-    } while (!isMasterPasswordValid(p, c));
+        }     while (!isMasterPasswordValid(p, c));
+
+
+        for (int i = 0; i < entryCount; i++) {           // decrypt with old key, encrypt with new
+        string plain = decryptPassword(vault[i].cipher, masterKey);
+        vault[i].cipher = encryptPassword(plain, p);
+     }
+
+    masterKey = p;
+    users[idx].passHash = hashPassword(p);
+    saveUsers();
+    if (vault != nullptr) saveVault();
+    addLog(idx, "CHANGED_MASTER_PASSWORD");
+    cout << "Master Password changed and " << entryCount << " password(s) re-encrypted.\n";
+}
 
 
 
