@@ -155,6 +155,15 @@ bool loginUser() { // created a login function which is used to login a user
 }
 
 
+void changeMasterPassword() {
+    int idx = findUserIndex(currentUser);
+    string old = readLine("Current Master Password: ");
+    if (hashPassword(old) != users[idx].passHash) { cout << "Wrong password.\n"; return; }
+    string p, c;
+    do {
+        p = readLine("New Master Password: ");
+        c = readLine("Confirm new Master Password: ");
+    } while (!isMasterPasswordValid(p, c));
 
 
 
