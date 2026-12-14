@@ -66,7 +66,7 @@ void printHeader(string title) {
     printLine();
 }
 
-// Returns the current date and time like "27/11/2026 14:30"
+// Returns the current date and time 
 string getDateTime() {
     time_t now = time(0);
     tm *t = localtime(&now);
