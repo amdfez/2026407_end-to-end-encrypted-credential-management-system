@@ -162,3 +162,61 @@ void runGenerator() {
         }
     }
 }
+// Standalone menu tool: prompts for a password, shows its strength bar, and prints tips
+void checkPasswordTool() {
+    string pwd;
+    cout << "Enter a password to check: ";
+    getline(cin, pwd);
+
+    int score = checkStrength(pwd);
+    printStrengthBar(score);
+
+    if (score == 5) {
+        cout << "Great! Your password meets all strength requirements.\n";
+        return;
+    }
+
+    bool hasUpper = false, hasLower = false, hasDigit = false, hasSymbol = false;
+    for (int i = 0; i < (int)pwd.length(); i++) {
+        char c = pwd[i];
+        if (c >= 'A' && c <= 'Z') hasUpper = true;
+        else if (c >= 'a' && c <= 'z') hasLower = true;
+        else if (c >= '0' && c <= '9') hasDigit = true;
+        else hasSymbol = true;
+    }
+
+    cout << "Tips to improve your password:\n";
+    if (pwd.length() < 8) cout << "- Use at least 8 characters\n";
+    if (!hasUpper)        cout << "- Add at least one uppercase letter (A-Z)\n";
+    if (!hasLower)        cout << "- Add at least one lowercase letter (a-z)\n";
+    if (!hasDigit)        cout << "- Add at least one digit (0-9)\n";
+    if (!hasSymbol)       cout << "- Add at least one special symbol (!@#$...)\n";
+}
+// Counts weak / medium / strong passwords in the vault
+void vaultHealthReport() {
+    printHeader("Vault Health Report");
+    if (entryCount == 0) { cout << "Your vault is empty.\n"; return; }
+    int weak = 0, medium = 0, strong = 0;
+    string *plain = new string[entryCount];          // decrypted copies, memory only
+    for (int i = 0; i < entryCount; i++) {
+        plain[i] = decryptPassword(vault[i].cipher, masterKey);
+        string label = strengthLabel(checkStrength(plain[i]));
+        if (label == "Weak") weak++;
+        else if (label == "Medium") medium++;
+        else strong++;
+        if (label != "Strong")
+            cout << " - " << vault[i].website << " has a " << label << " password\n";
+    }
+    cout << "Strong: " << strong << "   Medium: " << medium << "   Weak: " << weak << "\n";
+
+    int reused = 0;                                  // same password on two sites
+    for (int i = 0; i < entryCount; i++)
+        for (int j = i + 1; j < entryCount; j++)
+            if (plain[i] == plain[j]) {
+                cout << " - " << vault[i].website << " and " << vault[j].website
+                     << " use the same password\n";
+                reused++;
+            }
+    if (reused == 0) cout << "No reused passwords. Well done!\n";
+    delete[] plain;
+}
