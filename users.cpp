@@ -8,8 +8,8 @@ long hashPassword(string text) {
     for (int i = 0; i < (int)text.length(); i++) {
        h = (h * 31 + text[i]) % 1000000007;// used 100000007 as it is a large prime number which reduces collision
         // multiply by 31 to stop duplicate numbers From abcd and bdac    
-    return h;
     }
+    return h; // moved outside the loop so the whole password is hashed, not just the first letter
 }
 //Defining a Function to find the user In the Array
 // Position of a user in the array and -1 if not found
@@ -81,25 +81,26 @@ void registerUser() { // it calls all of the above functions to register a new u
         return;
     }
 // decleration of variables to store the username, password and confirmation of the password and then their checks and inputs
-    string username, password, confirm; 
     cout << "\n--- Register New User ---\n";
-    cout << "Enter username: ";
-    cin >> username;
+    string username = readLine("Enter username (no spaces): ");
  
     if (username.empty()) { // verifications checks to ensure that a correct username has been entered and it is not empty or already taken
-        cout << "Username cannot be empty.\n";
+        cout << "Username cannot be empty."<<endl;
+        return;
+    }
+
+    if (username.find(' ') != string::npos || username.find('|') != string::npos) { // prevents spaces or '|' from breaking users.txt parsing
+        cout << "Username cannot contain spaces or '|'."<<endl;
         return;
     }
 
     if (isUsernameTaken(username)) {
-        cout << "Username is already taken.\n";
+        cout << "Username is already taken."<<endl;
         return;
     }
 
-    cout << "Enter master password: ";
-    cin >> password;
-    cout << "Confirm master password: ";
-    cin >> confirm;
+    string password = readLine("Enter master password: ");
+    string confirm  = readLine("Confirm master password: ");
 
     if (!isMasterPasswordValid(password, confirm)) { // checks if the password entered is valid or not and if it is not then returns to the main menue
         return;
@@ -155,53 +156,19 @@ bool loginUser() { // created a login function which is used to login a user
 }
 
 
-void changeMasterPassword() { // function added to be able to change the master password from the default password
-     int idx = findUserIndex(currentUser); // finds the index of the current user and assigns that to the variable idx
-    string old = readLine("Current Master Password: "); //reads the current password and stores it in the variable old
-    if (hashPassword(old) != users[idx].passHash) { cout << "Wrong password.\n"; return; } // compares the current password with the stored password and if it doesn't match then returns to the main menu
-    string p, c; 
+void changeMasterPassword() {
+    int idx = findUserIndex(currentUser);
+    string old = readLine("Current Master Password: ");
+    if (hashPassword(old) != users[idx].passHash) { cout << "Wrong password.\n"; return; }
+    string p, c;
     do {
-        p = readLine("New Master Password: "); // reads the new password input
-        c = readLine("Confirm new Master Password: ");// takes a second input for comparison and confirmation
-        }     while (!isMasterPasswordValid(p, c)); // 2 step verification to check weather both enter passwords are the same
+        p = readLine("New Master Password: ");
+        c = readLine("Confirm new Master Password: ");
+    } while (!isMasterPasswordValid(p, c));
 
-
-        for (int i = 0; i < entryCount; i++) {           // decrypt with old key then re-encrypt with new key for all entries in the vault
-        string plain = decryptPassword(vault[i].cipher, masterKey);
-        vault[i].cipher = encryptPassword(plain, p); // stores back the new encrypted password in the vault after each itteration
-     }
-
-    masterKey = p; // assigns the new password to the master key for this session only, as it is not stored anywhere else
-    users[idx].passHash = hashPassword(p); // hashes the new password and stores it in the users file
-    saveUsers();
-    if (vault != nullptr) saveVault(); // saves the vault after all the passwords have been encrypted again
-    addLog(idx, "CHANGED_MASTER_PASSWORD"); // adds the log that password has been changed
-    cout << "Master Password changed and " << entryCount << " password(s) re-encrypted.\n"; // simple output message
+    users[idx].passHash = hashPassword(p); // saves the new master password hash
+    masterKey = p; // updates the active session key
+    saveUsers(); // writes the updated user record to users.txt
+    addLog(idx, "CHANGED_PASSWORD");
+    cout << "Master password updated successfully.\n";
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
