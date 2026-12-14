@@ -95,3 +95,26 @@ string decryptPassword(string hex, string key) {
     delete[] buffer;
     return plain;
 }
+// 2D array holding the 4 character sets (each row up to 26 chars + null terminator)
+const char CHARSETS[4][27] = {
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ", // Set 0: Uppercase (26 chars)
+    "abcdefghijklmnopqrstuvwxyz", // Set 1: Lowercase (26 chars)
+    "0123456789",                 // Set 2: Digits (10 chars)
+    "!@#$%^&*()-_=+[]{}|;:,.<>?"  // Set 3: Symbols (26 chars)
+};
+
+// Recursively builds a random password of given length from CHARSETS
+string generatePassword(int length) {
+    // Base case: stop recursion when no more characters are needed
+    if (length <= 0) return "";
+
+    // Pick a random character set (0 to 3)
+    int setIdx = rand() % 4;
+
+    // Pick a random character from the chosen row
+    int setLen = (int)strlen(CHARSETS[setIdx]);
+    char chosen = CHARSETS[setIdx][rand() % setLen];
+
+    // Recursive step: prepend the chosen character to the remaining (length - 1) password
+    return string(1, chosen) + generatePassword(length - 1);
+}
