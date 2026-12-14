@@ -118,3 +118,23 @@ string generatePassword(int length) {
     // Recursive step: prepend the chosen character to the remaining (length - 1) password
     return string(1, chosen) + generatePassword(length - 1);
 }
+// Guarantees pwd contains at least one char from each of the 4 sets, then shuffles it
+// Passed by reference (&) so it modifies the caller's string directly
+void ensureAllTypes(string &pwd) {
+    int len = (int)pwd.length();
+    if (len < 4) return;
+
+    // 1. Overwrite the first 4 positions with 1 random char from each set (0..3)
+    for (int setIdx = 0; setIdx < 4; setIdx++) {
+        int setLen = (int)strlen(CHARSETS[setIdx]);
+        pwd[setIdx] = CHARSETS[setIdx][rand() % setLen];
+    }
+
+    // 2. Fisher-Yates shuffle so the 4 guaranteed types aren't always at the start
+    for (int i = len - 1; i > 0; i--) {
+        int j = rand() % (i + 1);
+        char temp = pwd[i];
+        pwd[i] = pwd[j];
+        pwd[j] = temp;
+    }
+}
