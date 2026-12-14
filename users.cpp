@@ -164,6 +164,7 @@ void changeMasterPassword() {
         p = readLine("New Master Password: ");
         c = readLine("Confirm new Master Password: ");
     } while (!isMasterPasswordValid(p, c));
+}
 
 
 
