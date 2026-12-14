@@ -138,3 +138,27 @@ void ensureAllTypes(string &pwd) {
         pwd[j] = temp;
     }
 }
+// Prompts the user for a valid password length between 8 and 32
+int inputPasswordLength() {
+    cout << "Enter desired password length (8-32): ";
+    return readInt(8, 32);
+}
+
+// Generates a guaranteed-Strong password, displays its bar, and optionally saves it to the vault
+void runGenerator() {
+    int len = inputPasswordLength();
+    string pwd = generatePassword(len);
+    ensureAllTypes(pwd);
+
+    cout << "\nGenerated Password: " << pwd << "\n";
+    printStrengthBar(checkStrength(pwd));
+
+    // If a normal user (non-admin) is logged in, offer to save it directly via Member 3's addCredential
+   if (!currentUser.empty() && currentUser != "admin") {
+        cout << "\nSave this password to your vault?\n";
+        cout << "1. Yes  2. No\n";
+        if (readInt(1, 2) == 1) {
+            addCredential(pwd);
+        }
+    }
+}
