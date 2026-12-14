@@ -8,8 +8,8 @@ long hashPassword(string text) {
     for (int i = 0; i < (int)text.length(); i++) {
        h = (h * 31 + text[i]) % 1000000007;// used 100000007 as it is a large prime number which reduces collision
         // multiply by 31 to stop duplicate numbers From abcd and bdac    
-    return h;
     }
+    return h; // moved outside the loop so the whole password is hashed, not just the first letter
 }
 //Defining a Function to find the user In the Array
 // Position of a user in the array and -1 if not found
@@ -81,25 +81,26 @@ void registerUser() { // it calls all of the above functions to register a new u
         return;
     }
 // decleration of variables to store the username, password and confirmation of the password and then their checks and inputs
-    string username, password, confirm; 
     cout << "\n--- Register New User ---\n";
-    cout << "Enter username: ";
-    cin >> username;
+    string username = readLine("Enter username (no spaces): ");
  
     if (username.empty()) { // verifications checks to ensure that a correct username has been entered and it is not empty or already taken
-        cout << "Username cannot be empty.\n";
+        cout << "Username cannot be empty."<<endl;
+        return;
+    }
+
+    if (username.find(' ') != string::npos || username.find('|') != string::npos) { // prevents spaces or '|' from breaking users.txt parsing
+        cout << "Username cannot contain spaces or '|'."<<endl;
         return;
     }
 
     if (isUsernameTaken(username)) {
-        cout << "Username is already taken.\n";
+        cout << "Username is already taken."<<endl;
         return;
     }
 
-    cout << "Enter master password: ";
-    cin >> password;
-    cout << "Confirm master password: ";
-    cin >> confirm;
+    string password = readLine("Enter master password: ");
+    string confirm  = readLine("Confirm master password: ");
 
     if (!isMasterPasswordValid(password, confirm)) { // checks if the password entered is valid or not and if it is not then returns to the main menue
         return;
@@ -166,29 +167,9 @@ void changeMasterPassword() {
     } while (!isMasterPasswordValid(p, c));
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    users[idx].passHash = hashPassword(p); // saves the new master password hash
+    masterKey = p; // updates the active session key
+    saveUsers(); // writes the updated user record to users.txt
+    addLog(idx, "CHANGED_PASSWORD");
+    cout << "Master password updated successfully.\n";
+}

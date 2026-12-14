@@ -7,10 +7,6 @@ Entry *vault = nullptr;           int entryCount = 0, capacity = 0;
 string currentUser = "";
 string masterKey = "";
 
-
-
-
-
 void userMenu() { // making a function to include all the features a User Can user in this password manager
     int c;
     do {
@@ -42,6 +38,22 @@ void adminMenu() { // making a function to include all the features an Admin Can
             default: cout << "Coming soon\n";
         }
     } while (c != 0);
+}
+
+// Opens the right menu; checks weather the user is an admin or a normal user and then executes the correct function based on that 
+void showMenuByRole() {
+    int idx = findUserIndex(currentUser); // uses the function to find the index of the current logged in user
+    if (users[idx].role == "admin") { // checks if they have the role of an admin or not
+        adminMenu(); // opens admin menu
+    } else { 
+        createVault(); // else create and load the vault for user
+        loadVault();
+        userMenu(); // opens user menu after loading all data in the vault
+        closeVault();        // after the user is done with the vault it is closed and saved
+    }
+    saveAll(); // saves all the data in the vualt and users file after the user is done with it
+    currentUser = ""; // set both too null until next login
+    masterKey = "";
 }
 
 int main() {
