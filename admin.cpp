@@ -103,7 +103,7 @@ void unlockAccount() {
     addLog(idx, "UNLOCKED_BY_ADMIN");
     cout << name << " can log in again.\n";
 }
-// Admin: deletes an account, its log row and its vault file
+// Admin deletes an account, its log row and its vault file
 void deleteUser() {
     string name = readLine("Username to delete: ");
     int idx = findUserIndex(name);
@@ -125,7 +125,7 @@ void deleteUser() {
     saveLogs();
     cout << name << " deleted.\n";
 }
-// Admin: counts failed logins per user from the 2D log and flags risky accounts
+// Admin counts failed logins per user from the 2D log and flags risky accounts
 void securitySummary() {
     printHeader("Security Summary");
     cout << left << setw(16) << "Username" << setw(10) << "Logins" << setw(10) << "Failed" << "Warning\n";
@@ -137,7 +137,7 @@ void securitySummary() {
         }
         cout << left << setw(16)<<users[u].username << setw(10) << ok << setw(10) << failed;
         if (users[u].locked) cout<<"LOCKED";
-        else if (failed >= 3) cout << "many failed attempts";
+        else if (failed >= 3) cout << "too many failed attempts";
         cout << "\n";
     }
 }
