@@ -154,8 +154,6 @@ bool loginUser() { // created a login function which is used to login a user
     if (users[idx].locked) { cout << "This account is locked. Ask the admin.\n"; return false; } // if locked then output this message
     return loginAttempt(idx, MAX_ATTEMPTS); // if the user is found and not locked then call the login attempt function to check the password and return true or false based on that
 }
-
-
 void changeMasterPassword() {
     int idx = findUserIndex(currentUser);
     string old = readLine("Current Master Password: ");
@@ -165,7 +163,6 @@ void changeMasterPassword() {
         p = readLine("New Master Password: ");
         c = readLine("Confirm new Master Password: ");
     } while (!isMasterPasswordValid(p, c));
-}
 
     users[idx].passHash = hashPassword(p); // saves the new master password hash
     masterKey = p; // updates the active session key
