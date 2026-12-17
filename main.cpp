@@ -1,4 +1,4 @@
-#include "common.h"
+#include "common.h" // common header file with a complete list of variables and etc with everthing we could need
 
 // Shared data used by every file
 User users[MAX_USERS];            int userCount = 0;
